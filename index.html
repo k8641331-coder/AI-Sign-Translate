@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Sign Translate — MVP (Алфавит)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>AI Sign Translate — MVP (алфавит)</h1>
+
+    <section id="camera">
+      <video id="video" playsinline autoplay></video>
+      <canvas id="overlay"></canvas>
+    </section>
+
+    <section id="controls">
+      <label for="labelSelect">Выберите букву:</label>
+      <select id="labelSelect"></select>
+
+      <button id="addSampleBtn">Добавить образец (hold pose → нажать)</button>
+      <span id="samplesCount">Образцов: 0</span>
+
+      <button id="startPredictBtn">Включить распознавание</button>
+      <button id="stopPredictBtn" disabled>Остановить</button>
+
+      <button id="exportBtn">Экспорт датасета</button>
+      <input type="file" id="importFile" style="display:none" accept=".json"/>
+      <button id="importBtn">Импорт датасета</button>
+    </section>
+
+    <section id="result">
+      <div id="resultText">—</div>
+      <div id="confidence">—</div>
+    </section>
+
+    <section id="help">
+      <p>Инструкция: выбери букву, сделай жест перед камерой и нажми "Добавить образец" несколько раз (рекомендуется 5–10 раз с небольшими вариациями). Затем нажми "Включить распознавание".</p>
+    </section>
+
+  </main>
+
+  <!-- TensorFlow.js и handpose (через CDN). Если что-то не работает — см. readme/консоль -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/handpose@0.0.7/dist/handpose.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
